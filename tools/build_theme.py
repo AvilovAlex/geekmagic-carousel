@@ -23,13 +23,16 @@ source = BASE / 'build/theme-source'
 mono = Path('/System/Library/Fonts/Supplemental/Courier New Bold.ttf')
 font_file = '/System/Library/Fonts/Supplemental/Arial Bold.ttf'
 palette = ['#FFCD7D', '#9DE0F4', '#BEF697', '#E3BEFF', '#74E7C1']
+page_seconds = 10
 ink, muted, card = '#F5F7FF', '#B0BED1', '#1B2C43'
 background = '#101B2B'
 
 layers = []
 
 def show(page):
-    return [{'source': 'time.secondOfDay', 'every': 75, 'in': [[page*15, page*15+14]],
+    start = page * page_seconds
+    return [{'source': 'time.secondOfDay', 'every': len(palette) * page_seconds,
+             'in': [[start, start + page_seconds - 1]],
              'missing': page == 0}]
 
 def frame(page, title, extra):
@@ -139,7 +142,7 @@ sources = [('b', 'diary', 20, 'status timer today last feeding updated'),
            ('c', 'calendar', 20, 'when timer l1 l2 l3 total left'),
            ('a', 'aff', 30, 'sprint period completion progress top bottom')]
 
-manifest = {'spec':2, 'theme':{'id':'daily-carousel','name':'Daily Carousel','author':'GeekMagic Carousel','version':'1.1.0'},
+manifest = {'spec':2, 'theme':{'id':'daily-carousel','name':'Daily Carousel','author':'GeekMagic Carousel','version':'1.1.1'},
             'display': {'width':240,'height':240,'background':background},
             'data':[dict(id=id, url=f'http://{args.mac_ip}:8796/{path}', interval=interval,
                          fields=[dict(id=field, path=field) for field in fields.split()])
