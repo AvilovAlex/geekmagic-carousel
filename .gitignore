@@ -1,0 +1,9 @@
+/work/
+/outputs/
+/build/
+/.venv/
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.DS_Store
